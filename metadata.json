@@ -1,0 +1,9 @@
+{
+  "name": "Gmail Checker",
+  "description": "Shows the number of unread Gmail messages in the top bar and lists their subjects. Not affiliated with Google. Gmail is a trademark of Google LLC.",
+  "uuid": "gmail-checker@gustavocoleta",
+  "version-name": "1.0.0",
+  "shell-version": ["45", "46", "47", "48", "49", "50"],
+  "url": "https://github.com/gustavocoleta/gmail-checker",
+  "settings-schema": "org.gnome.shell.extensions.gmail-checker"
+}

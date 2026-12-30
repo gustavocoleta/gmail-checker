@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <enum id="org.gnome.shell.extensions.gmail-checker.icon-style">
+    <value nick="colored" value="0"/>
+    <value nick="white" value="1"/>
+  </enum>
+  <schema id="org.gnome.shell.extensions.gmail-checker" path="/org/gnome/shell/extensions/gmail-checker/">
+    <key name="email" type="s">
+      <default>""</default>
+      <summary>Gmail address</summary>
+      <description>The Gmail or Google Workspace address to check</description>
+    </key>
+    <key name="check-interval" type="i">
+      <range min="1" max="60"/>
+      <default>5</default>
+      <summary>Check interval</summary>
+      <description>Minutes between checks</description>
+    </key>
+    <key name="icon-style" enum="org.gnome.shell.extensions.gmail-checker.icon-style">
+      <default>"white"</default>
+      <summary>Icon style</summary>
+      <description>Whether the top bar icon is colored or white</description>
+    </key>
+    <key name="use-gmail-icon" type="b">
+      <default>false</default>
+      <summary>Use the Gmail icon</summary>
+      <description>Show the Gmail icon instead of the generic one, when its files are installed</description>
+    </key>
+    <key name="credentials-revision" type="u">
+      <default>0</default>
+      <summary>Credentials revision</summary>
+      <description>Incremented when the app password stored in the keyring changes</description>
+    </key>
+  </schema>
+</schemalist>

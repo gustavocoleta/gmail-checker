@@ -1,0 +1,23 @@
+.gmail-checker-container {
+  margin: 0 6px;
+}
+
+.gmail-checker-icon {
+  margin: 0;
+  padding: 0;
+}
+
+.gmail-checker-badge {
+  background-color: #e01b24;
+  color: #ffffff;
+  font-size: 8px;
+  font-weight: bold;
+  text-align: center;
+  border-radius: 999px;
+  min-width: 6px;
+  padding: 0 3px;
+}
+
+.gmail-checker-subject {
+  max-width: 28em;
+}
