@@ -188,7 +188,10 @@ export default class GmailCheckerPreferences extends ExtensionPreferences {
   _showError(window, error) {
     console.error(`[Gmail Checker] ${error.message}`);
     window.add_toast(
-      new Adw.Toast({ title: `Keyring error: ${error.message}`, use_markup: false }),
+      new Adw.Toast({
+        title: `Keyring error: ${error.message}`,
+        use_markup: false,
+      }),
     );
   }
 }

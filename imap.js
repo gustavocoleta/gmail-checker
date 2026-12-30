@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 
@@ -25,6 +27,10 @@ Gio._promisify(
 const TIMEOUT_SECONDS = 30;
 const ENCODED_WORDS =
   /=\?[^?\s]+\?[bq]\?[^?]*\?=(?:\s+=\?[^?\s]+\?[bq]\?[^?]*\?=)*/gi;
+
+const ENCODED_WORD = /=\?([^?\s]+)\?([bq])\?([^?]*)\?=/gi;
+const TEMPORARY_FAILURE =
+  /\[(UNAVAILABLE|INUSE|LIMIT|OVERQUOTA|SERVERBUG)\]|too many|temporar/i;
 
 export class ImapAuthError extends Error {}
 
@@ -57,20 +63,20 @@ export function decodeHeader(text) {
   return text.replace(ENCODED_WORDS, (sequence) => {
     const chunks = [];
 
-    for (const word of sequence.split(/\s+/)) {
-      const [, rawCharset, encoding, data] = word.split('?');
-      const charset = rawCharset.split('*')[0].toLowerCase();
-      const bytes =
-        encoding.toLowerCase() === 'b'
-          ? [...GLib.base64_decode(data)]
-          : decodeQ(data);
-
-      const last = chunks.at(-1);
-      if (last?.charset === charset) last.bytes.push(...bytes);
-      else chunks.push({ charset, bytes });
-    }
-
     try {
+      for (const word of sequence.matchAll(ENCODED_WORD)) {
+        const [, rawCharset, encoding, data] = word;
+        const charset = rawCharset.split('*')[0].toLowerCase();
+        const bytes =
+          encoding.toLowerCase() === 'b'
+            ? [...GLib.base64_decode(data)]
+            : decodeQ(data);
+
+        const last = chunks.at(-1);
+        if (last?.charset === charset) last.bytes.push(...bytes);
+        else chunks.push({ charset, bytes });
+      }
+
       return chunks
         .map(({ charset, bytes }) =>
           new TextDecoder(charset).decode(new Uint8Array(bytes)),
@@ -230,7 +236,7 @@ export async function fetchUnread({
       `LOGIN ${quote(email)} ${quote(password)}`,
     );
     if (!login.ok) {
-      if (/\[UNAVAILABLE\]/i.test(login.status))
+      if (TEMPORARY_FAILURE.test(login.status))
         throw new Error(`IMAP error: ${login.status}`);
       throw new ImapAuthError(login.status);
     }

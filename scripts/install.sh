@@ -19,7 +19,7 @@ done
 
 echo "Installing to $EXTENSION_DIR"
 mkdir -p "$EXTENSION_DIR/schemas"
-cp -- *.js *.svg stylesheet.css metadata.json "$EXTENSION_DIR/"
+cp -- *.js *.svg stylesheet.css metadata.json LICENSE "$EXTENSION_DIR/"
 cp schemas/*.gschema.xml "$EXTENSION_DIR/schemas/"
 glib-compile-schemas --strict "$EXTENSION_DIR/schemas/"
 

@@ -24,7 +24,7 @@ Supports GNOME Shell 45 to 50.
 
 Log out and back in, then click the envelope icon and open **Settings**. Run the script again to update.
 
-To remove the extension, run `make uninstall`.
+To remove the extension, run `make uninstall`. It does not delete the saved app password; see [Configuration](#configuration).
 
 ## Configuration
 
@@ -57,4 +57,4 @@ Gmail is a trademark of Google LLC. This project is not affiliated with or endor
 
 ## License
 
-GPL-2.0-or-later
+GPL-2.0-or-later. See [LICENSE](LICENSE).

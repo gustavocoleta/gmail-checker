@@ -1,6 +1,6 @@
 EXTENSION_UUID = gmail-checker@gustavocoleta
-EXTENSION_DIR = $(HOME)/.local/share/gnome-shell/extensions/$(EXTENSION_UUID)
-FILES = extension.js prefs.js imap.js credentials.js stylesheet.css metadata.json icon.svg icon-symbolic.svg
+EXTENSION_DIR = $(or $(XDG_DATA_HOME),$(HOME)/.local/share)/gnome-shell/extensions/$(EXTENSION_UUID)
+FILES = extension.js prefs.js imap.js credentials.js stylesheet.css metadata.json LICENSE icon.svg icon-symbolic.svg
 # Google's trademarked icons are left out of the package, as extensions.gnome.org forbids them.
 GMAIL_ICONS = gmail.svg gmail-symbolic.svg
 SCHEMAS = schemas/org.gnome.shell.extensions.gmail-checker.gschema.xml
